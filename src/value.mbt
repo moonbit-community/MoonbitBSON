@@ -1,5 +1,6 @@
 ///|
 /// BSON binary subtypes, including the subtypes added by BSON 1.1.
+#derive(Eq, Debug)
 pub(all) enum BinarySubtype {
   Generic
   Function
@@ -13,7 +14,7 @@ pub(all) enum BinarySubtype {
   Vector
   Reserved(Byte)
   UserDefined(Byte)
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn BinarySubtype::from_byte(value : Byte) -> BinarySubtype {
@@ -51,10 +52,11 @@ pub fn BinarySubtype::to_byte(self : BinarySubtype) -> Byte {
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct Binary {
   subtype : BinarySubtype
   bytes : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Binary::new(subtype : BinarySubtype, bytes : Bytes) -> Binary {
@@ -73,9 +75,10 @@ pub fn Binary::bytes(self : Binary) -> Bytes {
 
 ///|
 /// A 12-byte BSON ObjectId.
+#derive(Eq, Debug)
 pub struct ObjectId {
   bytes : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn ObjectId::from_bytes(bytes : Bytes) -> ObjectId raise BsonError {
@@ -148,10 +151,11 @@ fn hex_nibble(value : UInt16) -> Int32? {
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct Regex {
   pattern : String
   options : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Regex::new(pattern : String, options : String) -> Regex {
@@ -170,10 +174,11 @@ pub fn Regex::options(self : Regex) -> String {
 
 ///|
 /// BSON timestamps store an increment followed by seconds since the epoch.
+#derive(Eq, Debug)
 pub struct Timestamp {
   time : UInt32
   increment : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Timestamp::new(time : UInt32, increment : UInt32) -> Timestamp {
@@ -192,9 +197,10 @@ pub fn Timestamp::increment(self : Timestamp) -> UInt32 {
 
 ///|
 /// Decimal128 is kept in its canonical 16-byte IEEE 754-2008 representation.
+#derive(Eq, Debug)
 pub struct Decimal128 {
   bytes : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Decimal128::from_bytes(bytes : Bytes) -> Decimal128 raise BsonError {
@@ -232,10 +238,11 @@ pub fn Decimal128::to_string(self : Decimal128) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct DbPointer {
   collection : String
   id : ObjectId
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn DbPointer::new(collection : String, id : ObjectId) -> DbPointer {
@@ -253,10 +260,11 @@ pub fn DbPointer::id(self : DbPointer) -> ObjectId {
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct JavaScriptWithScope {
   code : String
   scope : Document
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn JavaScriptWithScope::new(
@@ -278,9 +286,10 @@ pub fn JavaScriptWithScope::scope(self : JavaScriptWithScope) -> Document {
 
 ///|
 /// An insertion-ordered, owned BSON document.
+#derive(Eq, Debug)
 pub struct Document {
   values : Map[String, Bson]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Document::new() -> Document {
@@ -492,6 +501,7 @@ fn[T] raise_type_mismatch(key : String, expected : String) -> T raise BsonError 
 
 ///|
 /// Complete BSON 1.1 value model, including deprecated wire types for decoding.
+#derive(Eq, Debug)
 pub(all) enum Bson {
   Double(Double)
   String(String)
@@ -514,7 +524,7 @@ pub(all) enum Bson {
   Decimal128(Decimal128)
   MinKey
   MaxKey
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Bson::as_string(self : Bson) -> String? {
@@ -601,9 +611,10 @@ pub fn Bson::type_name(self : Bson) -> String {
 
 ///|
 /// Validated owned raw BSON. It preserves field order, duplicate keys, and bytes.
+#derive(Eq, Debug)
 pub struct RawDocument {
   bytes : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 fn RawDocument::from_valid_bytes(bytes : Bytes) -> RawDocument {

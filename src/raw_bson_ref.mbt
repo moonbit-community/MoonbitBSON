@@ -1,8 +1,9 @@
 ///|
 /// A BSON string whose UTF-8 payload remains borrowed.
+#derive(Eq, Debug)
 pub struct RawStringRef {
   bytes : BytesView
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn RawStringRef::bytes(self : RawStringRef) -> BytesView {
@@ -24,10 +25,11 @@ pub fn RawStringRef::to_string(self : RawStringRef) -> String raise BsonError {
 
 ///|
 /// Borrowed BSON binary payload.
+#derive(Eq, Debug)
 pub struct RawBinaryRef {
   subtype : BinarySubtype
   bytes : BytesView
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn RawBinaryRef::subtype(self : RawBinaryRef) -> BinarySubtype {
@@ -41,10 +43,11 @@ pub fn RawBinaryRef::bytes(self : RawBinaryRef) -> BytesView {
 
 ///|
 /// Borrowed BSON regular expression.
+#derive(Eq, Debug)
 pub struct RawRegexRef {
   pattern : BytesView
   options : BytesView
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn RawRegexRef::pattern(self : RawRegexRef) -> BytesView {
@@ -81,10 +84,11 @@ pub fn RawRegexRef::to_regex(self : RawRegexRef) -> Regex raise BsonError {
 
 ///|
 /// Borrowed BSON DBPointer.
+#derive(Eq, Debug)
 pub struct RawDbPointerRef {
   namespace_value : RawStringRef
   id : BytesView
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn RawDbPointerRef::namespace_value(self : RawDbPointerRef) -> RawStringRef {
@@ -98,10 +102,11 @@ pub fn RawDbPointerRef::id_bytes(self : RawDbPointerRef) -> BytesView {
 
 ///|
 /// Borrowed JavaScript-with-scope value.
+#derive(Eq, Debug)
 pub struct RawJavaScriptWithScopeRef {
   code : RawStringRef
   scope : RawDocumentView
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn RawJavaScriptWithScopeRef::code(
@@ -119,6 +124,7 @@ pub fn RawJavaScriptWithScopeRef::scope(
 
 ///|
 /// A BSON value that borrows all byte payloads from its source document.
+#derive(Eq, Debug)
 pub(all) enum RawBsonRef {
   Double(Double)
   String(RawStringRef)
@@ -141,13 +147,14 @@ pub(all) enum RawBsonRef {
   Decimal128(BytesView)
   MinKey
   MaxKey
-} derive(Eq, Debug)
+}
 
 ///|
 /// A borrowed BSON array, represented by its wire document view.
+#derive(Eq, Debug)
 pub struct RawArrayView {
   document : RawDocumentView
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn RawArrayView::from_bytes(

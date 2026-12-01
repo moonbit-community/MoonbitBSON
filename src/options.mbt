@@ -1,8 +1,9 @@
 ///|
+#derive(Eq, Debug)
 pub struct EncodeOptions {
   max_depth : Int32
   max_size : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn EncodeOptions::new(
@@ -23,11 +24,12 @@ pub fn EncodeOptions::max_size(self : EncodeOptions) -> Int32 {
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct DecodeOptions {
   max_depth : Int32
   max_size : Int32
   require_canonical_array_keys : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn DecodeOptions::new(

@@ -1,9 +1,10 @@
 ///|
+#derive(Eq, Debug)
 struct CodegenUser {
   name : String
   age : Int64
   created : @bson.DateTime?
-} derive(Eq, Debug)
+}
 
 ///|
 test "schema codegen round trips generated ToBson and FromBson" {

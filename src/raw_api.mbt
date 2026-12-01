@@ -1,12 +1,13 @@
 ///|
 /// A validated BSON element backed by its owning RawDocument.
+#derive(Eq, Debug)
 pub struct RawElement {
   document : RawDocument
   key : String
   type_code : Byte
   value_start : Int32
   value_end : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn RawElement::key(self : RawElement) -> String {

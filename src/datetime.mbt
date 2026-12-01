@@ -1,8 +1,9 @@
 ///|
 /// A BSON UTC datetime with millisecond precision.
+#derive(Eq, Debug)
 pub struct DateTime {
   milliseconds : Int64
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn DateTime::from_millis(milliseconds : Int64) -> DateTime {
