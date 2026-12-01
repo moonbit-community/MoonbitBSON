@@ -1,11 +1,12 @@
 ///|
 /// @bson.derive
+#derive(Eq, Debug)
 struct DerivedAccount {
   /// @bson.rename("display_name")
   name : String
   active : Bool
   last_seen : @bson.DateTime?
-} derive(Eq, Debug)
+}
 
 ///|
 test "derive-like source codegen round trips annotated structs" {

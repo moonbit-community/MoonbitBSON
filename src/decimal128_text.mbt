@@ -12,9 +12,7 @@ priv struct ParsedDecimal128 {
 }
 
 ///|
-let decimal128_max_coefficient : BigInt = BigInt::from_string(
-  "9999999999999999999999999999999999",
-)
+let decimal128_max_coefficient : BigInt = 9999999999999999999999999999999999N
 
 ///|
 let decimal128_coefficient_mask : BigInt = (1N << 113) - 1N
@@ -86,7 +84,9 @@ fn parse_finite_decimal128(
     }
     exponent = BigInt::from_int(6111)
   }
-  let coefficient = BigInt::from_string(digits)
+  let coefficient = @string.parse_bigint(digits) catch {
+    _ => return invalid_decimal128("invalid Decimal128 coefficient")
+  }
   if coefficient > decimal128_max_coefficient {
     return invalid_decimal128("Decimal128 coefficient exceeds 34 digits")
   }
@@ -122,7 +122,9 @@ fn parse_wide_exponent(input : String) -> BigInt raise BsonError {
   if unsigned.is_empty() || !is_ascii_digits(unsigned) {
     return invalid_decimal128("invalid Decimal128 exponent")
   }
-  let exponent = BigInt::from_string(unsigned)
+  let exponent = @string.parse_bigint(unsigned) catch {
+    _ => return invalid_decimal128("invalid Decimal128 exponent")
+  }
   if negative {
     -exponent
   } else {

@@ -295,7 +295,7 @@ test "relaxed Extended JSON rejects invalid RFC 3339 DateTime" {
 test "Document writes to official Buffer" {
   let document = @bson.Document::new().set("x", Int32(1))
   let buffer = @buffer.Buffer()
-  buffer.write_bytes(b"prefix")
+  buffer.write_bytesview(b"prefix")
   document.write_to(buffer)
   assert_true(buffer.to_bytes().has_prefix(b"prefix"[:]))
   let payload = buffer.to_bytes()[6:].to_owned()

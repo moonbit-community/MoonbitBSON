@@ -1,8 +1,9 @@
 ///|
 /// A standard RFC 4122 UUID encoded as BSON Binary subtype 4.
+#derive(Eq, Debug)
 pub struct Uuid {
   bytes : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Uuid::from_bytes(bytes : Bytes) -> Uuid raise BsonError {

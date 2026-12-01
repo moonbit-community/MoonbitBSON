@@ -4,9 +4,10 @@
 /// Construction and element iteration keep the original bytes as `BytesView`;
 /// no document-wide copy or value allocation is performed until a value is
 /// decoded explicitly.
+#derive(Eq, Debug)
 pub struct RawDocumentView {
   bytes : BytesView
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn RawDocumentView::from_bytes(
@@ -51,6 +52,7 @@ pub fn RawDocumentView::iter(self : RawDocumentView) -> RawElementViewIter {
 
 ///|
 /// A single borrowed BSON element. `key()` allocates a String; `key_bytes()` does not.
+#derive(Eq, Debug)
 pub struct RawElementView {
   document : RawDocumentView
   key_start : Int32
@@ -58,7 +60,7 @@ pub struct RawElementView {
   type_code : Byte
   value_start : Int32
   value_end : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn RawElementView::key_bytes(self : RawElementView) -> BytesView {

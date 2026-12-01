@@ -10,7 +10,6 @@ import {
 }
 
 options(
-  "is-main": false,
   "native-stub": [ "object_id_entropy_native.c" ],
   targets: {
     "object_id_entropy_native.mbt": [ "native" ],

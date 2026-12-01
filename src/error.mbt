@@ -1,5 +1,6 @@
 ///|
 /// Stable categories for BSON encoding, decoding, and Extended JSON failures.
+#derive(Eq, Debug)
 pub(all) enum BsonErrorKind {
   UnexpectedEnd
   InvalidLength
@@ -20,22 +21,24 @@ pub(all) enum BsonErrorKind {
   InvalidExtendedJson
   TypeMismatch
   UnsupportedEntropy
-} derive(Eq, Debug)
+}
 
 ///|
 /// Structured context attached to every BSON error.
+#derive(Eq, Debug)
 pub struct BsonErrorInfo {
   kind : BsonErrorKind
   offset : Int32
   path : String
   message : String
-} derive(Eq, Debug)
+}
 
 ///|
 /// The single error raised by the public BSON APIs.
+#derive(Eq, Debug)
 pub suberror BsonError {
   Failure(BsonErrorInfo)
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn BsonErrorInfo::kind(self : BsonErrorInfo) -> BsonErrorKind {

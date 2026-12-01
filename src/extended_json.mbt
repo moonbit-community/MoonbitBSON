@@ -603,7 +603,7 @@ fn timestamp_component(value : Double, path : String) -> UInt32 raise BsonError 
       path, "$timestamp components must be unsigned 32-bit integers",
     )
   }
-  UInt32::trunc_double(value)
+  value.to_uint()
 }
 
 ///|

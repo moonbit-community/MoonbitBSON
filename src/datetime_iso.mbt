@@ -108,9 +108,9 @@ fn parse_rfc3339_millis(value : String, path : String) -> Int64 raise BsonError 
     return invalid_datetime(path, "RFC 3339 date-time requires a UTC offset")
   }
   let days = days_from_civil(year, month, day)
-  let seconds = Int64::from_int(days) * 86400L +
-    Int64::from_int(hour * 3600 + minute * 60 + second - offset_seconds)
-  seconds * 1000L + Int64::from_int(millis)
+  let seconds = days.to_int64() * 86400L +
+    (hour * 3600 + minute * 60 + second - offset_seconds).to_int64()
+  seconds * 1000L + millis.to_int64()
 }
 
 ///|

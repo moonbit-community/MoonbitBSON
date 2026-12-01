@@ -1,8 +1,9 @@
 ///|
 /// A chunked BSON frame decoder for transports that split documents arbitrarily.
+#derive(Debug)
 pub struct BsonStreamDecoder {
   mut pending : Bytes
-} derive(Debug)
+}
 
 ///|
 pub fn BsonStreamDecoder::new() -> BsonStreamDecoder {
@@ -58,10 +59,11 @@ pub fn BsonStreamDecoder::finish(
 /// `Document` or per-frame byte copy is created. A frame split across chunks is
 /// assembled in that buffer, and returned views remain valid after later
 /// `push` calls.
+#derive(Debug)
 pub struct BsonStreamRawDecoder {
   mut pending : Bytes
   max_size : Int32
-} derive(Debug)
+}
 
 ///|
 /// Create a raw decoder with a per-frame size limit (16 MiB by default).
@@ -163,7 +165,7 @@ pub struct BsonStreamEncoder {
 
 ///|
 pub fn BsonStreamEncoder::new(size_hint~ : Int32 = 256) -> BsonStreamEncoder {
-  { buffer: Buffer(size_hint~), }
+  { buffer: Buffer(capacity=size_hint), }
 }
 
 ///|
@@ -172,7 +174,7 @@ pub fn BsonStreamEncoder::push(
   self : BsonStreamEncoder,
   document : Document,
 ) -> Unit raise BsonError {
-  self.buffer.write_bytes(encode(document))
+  self.buffer.write_bytesview(encode(document))
 }
 
 ///|

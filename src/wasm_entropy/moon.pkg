@@ -5,6 +5,5 @@ import {
 supported_targets = "wasm+wasm-gc"
 
 options(
-  "is-main": false,
   targets: { "provider.mbt": [ "wasm", "wasm-gc" ] },
 )

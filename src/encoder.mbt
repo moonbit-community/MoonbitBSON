@@ -23,7 +23,7 @@ pub fn Document::write_to(
   self : Document,
   buffer : @buffer.Buffer,
 ) -> Unit raise BsonError {
-  buffer.write_bytes(encode(self))
+  buffer.write_bytesview(encode(self))
 }
 
 ///|
@@ -40,7 +40,7 @@ pub fn encode_to_with_options(
   buffer : @buffer.Buffer,
   options : EncodeOptions,
 ) -> Unit raise BsonError {
-  buffer.write_bytes(encode_with_options(document, options))
+  buffer.write_bytesview(encode_with_options(document, options))
 }
 
 ///|
@@ -58,18 +58,18 @@ fn encode_document(
       "maximum BSON nesting depth exceeded",
     )
   }
-  let writer = @buffer.Buffer(size_hint=128)
+  let writer = @buffer.Buffer(capacity=128)
   writer.write_int_le(0)
   for entry in document.to_array() {
     let (key, value) = entry
     let value_path = field_path(path, key)
-    let payload = @buffer.Buffer(size_hint=32)
+    let payload = @buffer.Buffer(capacity=32)
     let type_code = write_element(payload, value, options, depth, value_path)
-    let element = @buffer.Buffer(size_hint=payload.length() + key.length() + 2)
+    let element = @buffer.Buffer(capacity=payload.length() + key.length() + 2)
     element.write_byte(type_code)
     write_cstring(element, key, value_path)
-    element.write_bytes(payload.to_bytes())
-    writer.write_bytes(element.to_bytes())
+    element.write_bytesview(payload.to_bytes())
+    writer.write_bytesview(element.to_bytes())
     if writer.length() + 1 > options.max_size {
       raise bson_error(SizeLimit, -1, path, "BSON document exceeds max_size")
     }
@@ -96,11 +96,11 @@ fn write_element(
       0x02
     }
     Document(value) => {
-      writer.write_bytes(encode_document(value, options, depth + 1, path))
+      writer.write_bytesview(encode_document(value, options, depth + 1, path))
       0x03
     }
     Array(value) => {
-      writer.write_bytes(encode_array(value, options, depth + 1, path))
+      writer.write_bytesview(encode_array(value, options, depth + 1, path))
       0x04
     }
     Binary(value) => {
@@ -109,7 +109,7 @@ fn write_element(
     }
     Undefined => 0x06
     ObjectId(value) => {
-      writer.write_bytes(value.bytes())
+      writer.write_bytesview(value.bytes())
       0x07
     }
     Boolean(value) => {
@@ -127,7 +127,7 @@ fn write_element(
     }
     DbPointer(value) => {
       write_string(writer, value.collection(), options, path)
-      writer.write_bytes(value.id().bytes())
+      writer.write_bytesview(value.id().bytes())
       0x0C
     }
     JavaScript(value) => {
@@ -156,7 +156,7 @@ fn write_element(
       0x12
     }
     Decimal128(value) => {
-      writer.write_bytes(value.bytes())
+      writer.write_bytesview(value.bytes())
       0x13
     }
     MinKey => 0xFF
@@ -179,16 +179,16 @@ fn encode_array(
       "maximum BSON nesting depth exceeded",
     )
   }
-  let writer = @buffer.Buffer(size_hint=128)
+  let writer = @buffer.Buffer(capacity=128)
   writer.write_int_le(0)
   for index, value in values {
     let key = index.to_string()
     let value_path = index_path(path, index)
-    let payload = @buffer.Buffer(size_hint=32)
+    let payload = @buffer.Buffer(capacity=32)
     let type_code = write_element(payload, value, options, depth, value_path)
     writer.write_byte(type_code)
     write_cstring(writer, key, value_path)
-    writer.write_bytes(payload.to_bytes())
+    writer.write_bytesview(payload.to_bytes())
     if writer.length() + 1 > options.max_size {
       raise bson_error(SizeLimit, -1, path, "BSON array exceeds max_size")
     }
@@ -214,7 +214,7 @@ fn write_binary(
   if value.subtype() == BinaryOld {
     writer.write_int_le(bytes.length())
   }
-  writer.write_bytes(bytes)
+  writer.write_bytesview(bytes)
 }
 
 ///|
@@ -243,11 +243,11 @@ fn write_javascript_with_scope(
   depth : Int32,
   path : String,
 ) -> Unit raise BsonError {
-  let scoped = @buffer.Buffer(size_hint=64)
+  let scoped = @buffer.Buffer(capacity=64)
   scoped.write_int_le(0)
   write_string(scoped, value.code(), options, path)
-  scoped.write_bytes(encode_document(value.scope(), options, depth, path))
-  writer.write_bytes(finish_sized_value(scoped, options, path))
+  scoped.write_bytesview(encode_document(value.scope(), options, depth, path))
+  writer.write_bytesview(finish_sized_value(scoped, options, path))
 }
 
 ///|
@@ -264,7 +264,7 @@ fn write_cstring(
       "CString contains a NUL code unit",
     )
   }
-  writer.write_bytes(@utf8.encode(value))
+  writer.write_bytesview(@utf8.encode(value))
   writer.write_byte(0x00)
 }
 
@@ -280,7 +280,7 @@ fn write_string(
     raise bson_error(SizeLimit, -1, path, "BSON string exceeds max_size")
   }
   writer.write_int_le(bytes.length() + 1)
-  writer.write_bytes(bytes)
+  writer.write_bytesview(bytes)
   writer.write_byte(0x00)
 }
 
